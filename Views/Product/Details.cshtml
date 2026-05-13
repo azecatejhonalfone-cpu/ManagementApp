@@ -1,0 +1,70 @@
+@model AzecateStockManagementWebApp.Models.Product
+
+@{
+    ViewBag.Title = "Product Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <h2>@ViewBag.Title</h2>
+    @Html.ActionLink("← Back to Inventory", "Index", "Product", null, new { @class = "back-link" })
+</div>
+
+<div class="details-container">
+    <div class="details-header">
+        <div class="details-image">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" />
+            }
+            else
+            {
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px;">
+                    No Image Available
+                </div>
+            }
+        </div>
+
+        <div class="details-info">
+            <h1>@Model.Name</h1>
+            <p class="product-sku">SKU: <strong>@Model.SKU</strong></p>
+
+            <div class="details-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Stock Quantity</span>
+                    <span class="meta-value stock">@Model.StockQuantity</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Price</span>
+                    <span class="meta-value price">₱@Model.Price.ToString("F2")</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Category</span>
+                    <span class="meta-value">@(string.IsNullOrEmpty(Model.Category) ? "Uncategorized" : Model.Category)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Created Date</span>
+                    <span class="meta-value">@Model.CreatedDate.ToString("MMM dd, yyyy")</span>
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 30px;">
+                @Html.ActionLink("Edit", "Edit", "Product", new { id = Model.Id }, new { @class = "btn btn-primary" })
+                @Html.ActionLink("Delete", "Delete", "Product", new { id = Model.Id }, new { @class = "btn btn-danger" })
+                @Html.ActionLink("Back to List", "Index", "Product", null, new { @class = "btn btn-info" })
+            </div>
+        </div>
+    </div>
+
+    <div class="details-description">
+        <h3>Description</h3>
+        <p>@Model.Description</p>
+    </div>
+
+    @if (Model.LastModifiedDate.HasValue)
+    {
+        <div style="background-color: #f5f5f5; padding: 10px; border-radius: 4px; margin-top: 20px; font-size: 13px; color: #7f8c8d;">
+            <strong>Last Modified:</strong> @Model.LastModifiedDate.Value.ToString("MMMM dd, yyyy hh:mm tt")
+        </div>
+    }
+</div>

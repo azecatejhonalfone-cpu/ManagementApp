@@ -1,0 +1,71 @@
+@model AzecateStockManagementWebApp.Models.Product
+
+@{
+    ViewBag.Title = "Edit Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <h2>@ViewBag.Title</h2>
+</div>
+
+<div class="form-container">
+    @using (Html.BeginForm("Edit", "Product", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.CreatedDate)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Name)
+            @Html.TextBoxFor(model => model.Name, new { @class = "form-control", placeholder = "Enter product name" })
+            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "field-validation-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SKU)
+            @Html.TextBoxFor(model => model.SKU, new { @class = "form-control", placeholder = "e.g., SP-011" })
+            @Html.ValidationMessageFor(model => model.SKU, "", new { @class = "field-validation-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description)
+            @Html.TextAreaFor(model => model.Description, new { @class = "form-control", placeholder = "Enter product description", rows = 4 })
+            @Html.ValidationMessageFor(model => model.Description, "", new { @class = "field-validation-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Category)
+            @Html.TextBoxFor(model => model.Category, new { @class = "form-control", placeholder = "e.g., Snacks" })
+            @Html.ValidationMessageFor(model => model.Category, "", new { @class = "field-validation-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Price)
+            @Html.TextBoxFor(model => model.Price, new { @class = "form-control", placeholder = "0.00", @type = "number", @step = "0.01", @min = "0" })
+            @Html.ValidationMessageFor(model => model.Price, "", new { @class = "field-validation-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.StockQuantity)
+            @Html.TextBoxFor(model => model.StockQuantity, new { @class = "form-control", placeholder = "0", @type = "number", @min = "0" })
+            @Html.ValidationMessageFor(model => model.StockQuantity, "", new { @class = "field-validation-error" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ImageUrl)
+            @Html.TextBoxFor(model => model.ImageUrl, new { @class = "form-control", placeholder = "https://example.com/image.jpg" })
+            @Html.ValidationMessageFor(model => model.ImageUrl, "", new { @class = "field-validation-error" })
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-submit">Update Product</button>
+            @Html.ActionLink("Cancel", "Index", "Product", null, new { @class = "btn btn-cancel" })
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

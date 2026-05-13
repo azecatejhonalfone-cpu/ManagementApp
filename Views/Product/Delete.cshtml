@@ -1,0 +1,39 @@
+@model AzecateStockManagementWebApp.Models.Product
+
+@{
+    ViewBag.Title = "Delete Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <h2>@ViewBag.Title</h2>
+</div>
+
+<div class="confirmation-container">
+    <h2>Are you sure?</h2>
+    <p>You are about to delete this product. This action cannot be undone.</p>
+
+    <div class="confirmation-item">
+        <strong>Product Name:</strong> @Model.Name
+    </div>
+
+    <div class="confirmation-item">
+        <strong>SKU:</strong> @Model.SKU
+    </div>
+
+    <div class="confirmation-item">
+        <strong>Stock Quantity:</strong> @Model.StockQuantity
+    </div>
+
+    <div class="confirmation-item">
+        <strong>Price:</strong> ₱@Model.Price.ToString("F2")
+    </div>
+
+    <div class="confirmation-actions">
+        @using (Html.BeginForm("Delete", "Product", new { id = Model.Id }, FormMethod.Post))
+        {
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        }
+        @Html.ActionLink("Cancel", "Index", "Product", null, new { @class = "btn btn-cancel" })
+    </div>
+</div>

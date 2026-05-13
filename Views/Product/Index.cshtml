@@ -1,0 +1,101 @@
+@{
+    ViewBag.Title = "Product Inventory";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <h1>@ViewBag.Title</h1>
+    @Html.ActionLink("+ Add Product", "Create", "Product", null, new { @class = "btn btn-danger pull-right add-product-btn" })
+</div>
+
+<div class="products-container">
+    @if (Model != null && Model.Count > 0)
+    {
+        @foreach (var product in Model)
+        {
+            <div class="product-card">
+                <div class="product-image">
+                    @if (!string.IsNullOrEmpty(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" alt="@product.Name" />
+                    }
+                    else
+                    {
+                        <div class="placeholder-image"></div>
+                    }
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">@product.Name</h3>
+                    <p class="product-sku">SKU: @product.SKU</p>
+                    
+                    <div class="product-details-row">
+                        <div class="detail-item">
+                            <span class="detail-label">Stock</span>
+                            <span class="detail-value stock-value" data-stock="@product.StockQuantity">@product.StockQuantity</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Price</span>
+                            <span class="detail-value price-value">₱@product.Price.ToString("F2")</span>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn btn-danger btn-sm decrease-stock" data-product-id="@product.Id">Remove 1</button>
+                        <button class="btn btn-success btn-sm increase-stock" data-product-id="@product.Id">Add 1</button>
+                        <div class="btn-group-vertical">
+                            @Html.ActionLink("Edit", "Edit", "Product", new { id = product.Id }, new { @class = "btn btn-primary btn-xs" })
+                            @Html.ActionLink("Delete", "Delete", "Product", new { id = product.Id }, new { @class = "btn btn-danger btn-xs" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info">No products found. @Html.ActionLink("Create the first one", "Create", "Product")</div>
+    }
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Increase stock
+            $('.increase-stock').click(function () {
+                adjustStock($(this).data('product-id'), 1);
+            });
+
+            // Decrease stock
+            $('.decrease-stock').click(function () {
+                adjustStock($(this).data('product-id'), -1);
+            });
+
+            function adjustStock(productId, quantity) {
+                $.post('@Url.Action("AdjustStock", "Product")', {
+                    id: productId,
+                    quantity: quantity
+                }, function (data) {
+                    if (data.success) {
+                        $('[data-product-id="' + productId + '"]').closest('.product-card').find('.stock-value').text(data.newStock);
+                        showNotification('Stock updated successfully', 'success');
+                    } else {
+                        showNotification(data.message, 'error');
+                    }
+                });
+            }
+
+            function showNotification(message, type) {
+                var alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+                var alert = $('<div class="alert ' + alertClass + ' alert-dismissible" role="alert">')
+                    .html('<button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span></button>' + message)
+                    .prependTo('.products-container');
+
+                setTimeout(function () {
+                    alert.fadeOut(function () {
+                        alert.remove();
+                    });
+                }, 3000);
+            }
+        });
+    </script>
+}
